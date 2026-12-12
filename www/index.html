@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vượng Béo Như Lợn - iOS Glass</title>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f77062 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px 16px;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            margin-top: 10px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-bottom: 40px;
+        }
+
+        /* iOS Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 18px 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .glass-card:active {
+            transform: scale(0.97);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .card-number {
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 4px 8px;
+            border-radius: 8px;
+            color: #ffd700;
+            min-width: 32px;
+            text-align: center;
+        }
+
+        .card-content {
+            flex: 1;
+            margin-left: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        /* 16 Styles khác nhau cho 16 form */
+        .style-1 { font-family: 'SF Pro Display', sans-serif; font-weight: 800; color: #ffe600; text-transform: uppercase; }
+        .style-2 { font-style: italic; font-weight: 700; letter-spacing: 1px; color: #ff99cc; }
+        .style-3 { text-decoration: underline wavy #00ffcc; font-weight: 800; }
+        .style-4 { border-left: 4px solid #ff4d4d; padding-left: 8px; font-weight: 600; }
+        .style-5 { background: rgba(255,0,0,0.3); padding: 4px 8px; border-radius: 6px; font-weight: 700; }
+        .style-6 { font-size: 17px; color: #00ffff; text-shadow: 0 0 10px #00ffff; font-weight: 800; }
+        .style-7 { letter-spacing: 3px; font-weight: 700; text-transform: lowercase; }
+        .style-8 { transform: skewX(-10deg); display: inline-block; font-weight: 800; color: #ffdf00; }
+        .style-9 { font-weight: 400; border: 1px dashed rgba(255,255,255,0.6); padding: 4px 8px; border-radius: 10px; }
+        .style-10 { font-size: 13px; font-weight: 800; color: #adff2f; background: rgba(0,0,0,0.4); border-radius: 20px; padding: 2px 10px; }
+        .style-11 { font-weight: 900; text-shadow: 2px 2px 0px #ff0055; }
+        .style-12 { font-weight: 600; color: #fffa65; }
+        .style-13 { font-family: monospace; font-weight: bold; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px; }
+        .style-14 { font-weight: 800; color: #70a1ff; }
+        .style-15 { font-weight: 700; text-decoration: line-through; opacity: 0.9; }
+        .style-16 { font-weight: 900; font-size: 18px; color: #ff4757; animation: pulseText 1s infinite alternate; }
+
+        @keyframes pulseText {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            margin-top: 10px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🐷 Vượng Béo Như Lợn 🐷</h1>
+        <p>16 Form iOS Glassmorphism độc quyền</p>
+    </div>
+
+    <div class="container" id="cardContainer">
+        <!-- 16 forms will be injected dynamically -->
+    </div>
+
+    <button class="action-btn" onclick="shuffleForms()">
+        <i class="fa-solid fa-shuffle"></i> Đổi Kiểu Ngẫu Nhiên
+    </button>
+
+    <script>
+        const baseTexts = [
+            "Vượng béo như lợn",
+            "Vượng béo đích thực là lợn",
+            "Trùm lợn tên Vượng béo",
+            "Xin chào Vượng béo lợn cọc",
+            "Hôm nay Vượng béo lại ăn như lợn",
+            "Vượng béo ủn ỉn như lợn con",
+            "Công nhận Vượng béo giống lợn thật",
+            "Đích thị Vượng béo là lợn",
+            "Thánh lợn gọi tên Vượng béo",
+            "Vượng béo béo tròn như lợn sữa",
+            "Cảnh báo: Vượng béo đang đói như lợn",
+            "Đại vương lợn Vượng béo xuất chuồng",
+            "Vượng béo lợn ơi là lợn",
+            "Sự thật mất lòng: Vượng béo như lợn",
+            "Siêu cấp lợn Vượng béo",
+            "Vượng béo béo phi như lợn rừng"
+        ];
+
+        const icons = [
+            "fa-piggy-bank", "fa-face-grin-squint", "fa-fire", "fa-bolt", 
+            "fa-crown", "fa-star", "fa-heart", "fa-ghost", 
+            "fa-bullseye", "fa-bell", "fa-gem", "fa-rocket", 
+            "fa-shield", "fa-skull", "fa-wand-magic-sparkles", "fa-face-laugh-squint"
+        ];
+
+        function renderForms() {
+            const container = document.getElementById('cardContainer');
+            container.innerHTML = '';
+
+            for (let i = 0; i < 16; i++) {
+                const styleIndex = (i % 16) + 1;
+                const text = baseTexts[i];
+                const icon = icons[i];
+
+                const card = document.createElement('div');
+                card.className = 'glass-card';
+                card.innerHTML = `
+                    <div class="card-number">#${i + 1}</div>
+                    <div class="card-content style-${styleIndex}">${text}</div>
+                    <div class="card-icon"><i class="fa-solid ${icon}"></i></div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        function shuffleForms() {
+            baseTexts.sort(() => Math.random() - 0.5);
+            icons.sort(() => Math.random() - 0.5);
+            renderForms();
+            
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        renderForms();
+    </script>
+</body>
+</html>
